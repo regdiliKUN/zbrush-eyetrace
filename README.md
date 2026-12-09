@@ -96,4 +96,4 @@ python build.py <日志路径> <宏按钮绑定的例程>   # 调试版：写日
 
 ## 许可证
 
-[MIT](LICENSE)
+[AGPL-3.0](LICENSE)
