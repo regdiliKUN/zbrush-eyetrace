@@ -65,7 +65,13 @@
 [VarDef,etT3,""]
 [VarDef,etT4,""]
 [VarDef,etT5,""]
-[VarDef,etMHelp,""]
+[VarDef,etMHelp1,""]
+[VarDef,etMHelp2,""]
+[VarDef,etMHelp3,""]
+[VarDef,etMHelp4,""]
+[VarDef,etMHelp5,""]
+[VarDef,etMHelp6,""]
+[VarDef,etMHelp7,""]
 [VarDef,etMNoMesh,""]
 [VarDef,etMBusy,""]
 [VarDef,etMHasBak,""]
@@ -560,6 +566,26 @@
 	[NoteBar,#etMRestoreOK]
 ]
 
+// The help text is longer than one ZScript string (255 bytes), so build.py splits it
+// into etMHelp1..7 at line breaks; empty pages are skipped.
+[VarDef,etHL,0]
+[RoutineDef,ETHelp,
+	[VarSet,etHL,[StrLength,#etMHelp1]]
+	[If,etHL>0,[Note,#etMHelp1]]
+	[VarSet,etHL,[StrLength,#etMHelp2]]
+	[If,etHL>0,[Note,#etMHelp2]]
+	[VarSet,etHL,[StrLength,#etMHelp3]]
+	[If,etHL>0,[Note,#etMHelp3]]
+	[VarSet,etHL,[StrLength,#etMHelp4]]
+	[If,etHL>0,[Note,#etMHelp4]]
+	[VarSet,etHL,[StrLength,#etMHelp5]]
+	[If,etHL>0,[Note,#etMHelp5]]
+	[VarSet,etHL,[StrLength,#etMHelp6]]
+	[If,etHL>0,[Note,#etMHelp6]]
+	[VarSet,etHL,[StrLength,#etMHelp7]]
+	[If,etHL>0,[Note,#etMHelp7]]
+]
+
 // ---- UI ----
 [ISubPalette,#etP]
 [ISlider,#etSl,30,1,0,100,#etT0,,0,1]
@@ -569,11 +595,11 @@
 [IButton,#etB4,#etT4,[IShowActions,0][IConfig,4.8][RoutineCall,ETRestore],0,0.5]
 [IButton,#etB6,#etT7,[IShowActions,0][IConfig,4.8][RoutineCall,ETBrushReset],0,1]
 [IButton,#etB3,#etT3,[IShowActions,0][IConfig,4.8][RoutineCall,ETFinish],0,1]
-[IButton,#etB5,#etT5,[IShowActions,0][IConfig,4.8][Note,#etMHelp],0,1]
+[IButton,#etB5,#etT5,[IShowActions,0][IConfig,4.8][RoutineCall,ETHelp],0,1]
 
 // macro-palette button (required for files in ZStartup/Macros)
 [IButton,???,"EyeTrace help",
 	[IShowActions,0]
 	[IConfig,4.8]
-	[If,etDbg==1,[RoutineCall,__DEVACTION__],[Note,#etMHelp]]
+	[If,etDbg==1,[RoutineCall,__DEVACTION__],[RoutineCall,ETHelp]]
 ,,1,,,50]
