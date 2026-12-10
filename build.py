@@ -4,9 +4,10 @@
 Lines of the form   [VarSet,NAME,CN("中文文本")]   are expanded into chained
 StrFromAsc VarSets, because the ZScript compiler strips non-ASCII bytes.
 "\\n" inside CN("...") becomes a real newline (byte 10).
-Usage: python build.py [--lang zh|en] [debuglogpath]
+Usage: python build.py [--lang zh|en|ja] [debuglogpath]
   --lang zh (default)  Chinese UI  -> dist/EyeTrace.txt
   --lang en            English UI  -> dist/en/EyeTrace.txt (text from strings_en.py)
+  --lang ja            Japanese UI -> dist/ja/EyeTrace.txt (text from strings_ja.py)
 """
 import re, sys, pathlib
 
@@ -37,13 +38,16 @@ def main():
         i = args.index('--lang')
         lang = args[i + 1] if i + 1 < len(args) else ''
         del args[i:i + 2]
-    if lang not in ('zh', 'en'):
-        sys.exit('--lang must be zh or en')
+    if lang not in ('zh', 'en', 'ja'):
+        sys.exit('--lang must be zh, en or ja')
     en = {}
     if lang == 'en':
         sys.path.insert(0, str(HERE))
         from strings_en import EN as en
-    dst = DST if lang == 'zh' else HERE / 'dist' / 'en' / 'EyeTrace.txt'
+    elif lang == 'ja':
+        sys.path.insert(0, str(HERE))
+        from strings_ja import JA as en
+    dst = DST if lang == 'zh' else HERE / 'dist' / lang / 'EyeTrace.txt'
     dbg = args[0] if len(args) > 0 else ''
     lines = SRC.read_text(encoding='utf-8').splitlines()
     out = []
@@ -52,7 +56,7 @@ def main():
         m = pat.match(ln)
         if m:
             indent, name, text = m.groups()
-            if lang == 'en':
+            if lang in ('en', 'ja'):
                 if name not in en:
                     missing.append(name)
                     continue
@@ -61,7 +65,7 @@ def main():
             continue
         out.append(ln)
     if missing:
-        sys.exit('strings_en.py is missing: ' + ', '.join(missing))
+        sys.exit('strings_%s.py is missing: ' % lang + ', '.join(missing))
     text = '\r\n'.join(out) + '\r\n'
     dev = args[1] if len(args) > 1 else 'ETApply'
     text = text.replace('__DBGPATH__', dbg).replace('__DBGON__', '1' if dbg else '0')

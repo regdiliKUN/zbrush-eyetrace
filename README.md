@@ -11,7 +11,7 @@
 
 已在 **ZBrush 2022.0.5** 和 **ZBrush 2025.0.1**（Windows）实机测试。
 
-> English: An overlay-tracing helper for ZBrush. It fades an old polypaint draft on the mesh, creates an ink layer to trace on from any angle, lets you re-adjust the draft opacity at any time, and clears the draft when you are done. Tested on ZBrush 2022.0.5 and 2025.0.1 (Windows) with the Chinese UI. An **English UI build** is in [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt) (menu: ZPlugin > EyeTrace); install it the same way, to `ZStartup\Macros\EyeTrace\EyeTrace.txt`. The English build uses the same code as the Chinese build. Starting a trace was checked in ZBrush 2022.0.5. Starting a trace, changing draft visibility, and finishing with the new strokes preserved were tested in ZBrush 2025.0.1.
+> English: An overlay-tracing helper for ZBrush. It fades an old polypaint draft on the mesh, creates an ink layer to trace on from any angle, lets you re-adjust the draft opacity at any time, and clears the draft when you are done. Tested on ZBrush 2022.0.5 and 2025.0.1 (Windows) with the Chinese UI. An **English UI build** is in [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt) (menu: ZPlugin > EyeTrace); install it the same way, to `ZStartup\Macros\EyeTrace\EyeTrace.txt`. A **Japanese UI build** (v1.2.0) is in [`dist/ja/EyeTrace.txt`](dist/ja/EyeTrace.txt). The English build uses the same code as the Chinese build. Starting a trace was checked in ZBrush 2022.0.5. Starting a trace, changing draft visibility, and finishing with the new strokes preserved were tested in ZBrush 2025.0.1.
 
 <!-- GIF 占位 / GIF placeholder：录好后放到 docs/demo.gif，删掉下一行首尾的注释符号即可显示 -->
 <!-- <p align="center"><img src="docs/demo.gif" width="720" alt="demo"></p> -->
@@ -20,12 +20,12 @@
 
 ## 安装
 
-1. 到 [Releases](../../releases/latest) 下载 `EyeTrace_v1.1.0.zip` 并解压（或直接下载 [`dist/EyeTrace.txt`](dist/EyeTrace.txt)；英文界面版是 [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt)，两个只装一个）。
-2. 选择 `Chinese` 或 `English` 文件夹，将其中的 `ZStartup` 合并到 ZBrush 安装目录。手动安装时，目标路径为：
+1. 到 [Releases](../../releases/latest) 下载 `EyeTrace_v1.2.0.zip` 并解压（或直接下载 [`dist/EyeTrace.txt`](dist/EyeTrace.txt)；英文界面版是 [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt)，日文界面版是 [`dist/ja/EyeTrace.txt`](dist/ja/EyeTrace.txt)（v1.2.0 新增），只装其中一个）。
+2. 选择 `Chinese`、`English` 或 `Japanese` 文件夹，将其中的 `ZStartup` 合并到 ZBrush 安装目录。手动安装时，目标路径为：
    ```
    <ZBrush 安装目录>\ZStartup\Macros\EyeTrace\EyeTrace.txt
    ```
-3. 重启 ZBrush。中文菜单为 **Z插件（ZPlugin）→ 眼睛描图**，英文菜单为 **ZPlugin → EyeTrace**（ZBrush 启动时自动编译，无需其他步骤）。
+3. 重启 ZBrush。中文菜单为 **Z插件（ZPlugin）→ 眼睛描图**，英文菜单为 **ZPlugin → EyeTrace**，日文菜单为 **Zプラグイン → 目のトレース**（ZBrush 启动时自动编译，无需其他步骤）。
 
 卸载：删除 `ZStartup\Macros\EyeTrace` 文件夹。
 
@@ -87,6 +87,7 @@
 ```
 python build.py                              # 正式版（中文界面）
 python build.py --lang en                    # 英文界面版 -> dist/en/EyeTrace.txt，文案在 strings_en.py
+python build.py --lang ja                    # 日文界面版 -> dist/ja/EyeTrace.txt，文案在 strings_ja.py
 python build.py <日志路径> <宏按钮绑定的例程>   # 调试版：写日志，宏菜单按钮直接调用指定例程
 ```
 

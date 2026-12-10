@@ -11,14 +11,14 @@ Lets you work in ZBrush the way you would in Photoshop: "put the old draft under
 
 Tested on **ZBrush 2022.0.5** and **ZBrush 2025.0.1** (Windows).
 
-The English UI build is [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt) (menu: ZPlugin > EyeTrace). It uses the same code as the Chinese build. Starting a trace was checked in ZBrush 2022.0.5; starting a trace, changing draft visibility and finishing with the new strokes preserved were tested in ZBrush 2025.0.1.
+The English UI build is [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt) (menu: ZPlugin > EyeTrace); the Japanese UI build (added in v1.2.0) is [`dist/ja/EyeTrace.txt`](dist/ja/EyeTrace.txt) (menu: Zプラグイン > 目のトレース). It uses the same code as the Chinese build. Starting a trace was checked in ZBrush 2022.0.5; starting a trace, changing draft visibility and finishing with the new strokes preserved were tested in ZBrush 2025.0.1.
 
 > If you find it useful, please give it a ⭐ Star!
 
 ## Installation
 
-1. Download `EyeTrace_v1.1.0.zip` from [Releases](../../releases/latest) and unzip it (or download [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt) directly; the Chinese UI build is [`dist/EyeTrace.txt`](dist/EyeTrace.txt) — install only one of them).
-2. Choose the `English` or `Chinese` folder and merge its `ZStartup` into the ZBrush installation folder. For a manual install the target path is:
+1. Download `EyeTrace_v1.2.0.zip` from [Releases](../../releases/latest) and unzip it (or download [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt) directly; the Chinese UI build is [`dist/EyeTrace.txt`](dist/EyeTrace.txt), the Japanese one [`dist/ja/EyeTrace.txt`](dist/ja/EyeTrace.txt) — install only one of them).
+2. Choose the `English`, `Chinese` or `Japanese` folder and merge its `ZStartup` into the ZBrush installation folder. For a manual install the target path is:
    ```
    <ZBrush install folder>\ZStartup\Macros\EyeTrace\EyeTrace.txt
    ```
@@ -84,6 +84,7 @@ The source [`EyeTrace.src.txt`](EyeTrace.src.txt) is UTF-8, with Chinese strings
 ```
 python build.py                                    # release build (Chinese UI)
 python build.py --lang en                          # English UI build -> dist/en/EyeTrace.txt, strings in strings_en.py
+python build.py --lang ja                          # Japanese UI build -> dist/ja/EyeTrace.txt, strings in strings_ja.py
 python build.py <log path> <routine bound to button>  # debug build: writes a log, the macro button calls the given routine directly
 ```
 

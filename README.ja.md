@@ -11,18 +11,18 @@ ZBrush で Photoshop のように「古い下描きを下に敷き、不透明�
 
 **ZBrush 2022.0.5** と **ZBrush 2025.0.1**（Windows）で実機確認済み。
 
-英語 UI 版は [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt)（メニュー：ZPlugin > EyeTrace）で、中国語版と同じコードです。日本語 UI の ZBrush でも英語版を使えます。
+英語 UI 版は [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt)（メニュー：ZPlugin > EyeTrace）で、中国語版と同じコードです。v1.2.0 で日本語 UI 版 [`dist/ja/EyeTrace.txt`](dist/ja/EyeTrace.txt)（メニュー：Zプラグイン > 目のトレース）を追加しました。
 
 > 便利だと思ったら ⭐ Star で応援してください！
 
 ## インストール
 
-1. [Releases](../../releases/latest) から `EyeTrace_v1.1.0.zip` をダウンロードして解凍します（または [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt)（英語 UI）/ [`dist/EyeTrace.txt`](dist/EyeTrace.txt)（中国語 UI）を直接ダウンロード。どちらか一つだけ入れてください）。
-2. `English` または `Chinese` フォルダを選び、中の `ZStartup` を ZBrush のインストール先に統合します。手動インストールの場合の配置先：
+1. [Releases](../../releases/latest) から `EyeTrace_v1.2.0.zip` をダウンロードして解凍します（または [`dist/ja/EyeTrace.txt`](dist/ja/EyeTrace.txt)（日本語 UI）/ [`dist/en/EyeTrace.txt`](dist/en/EyeTrace.txt)（英語 UI）/ [`dist/EyeTrace.txt`](dist/EyeTrace.txt)（中国語 UI）を直接ダウンロード。どちらか一つだけ入れてください）。
+2. `Japanese`（日本語）、`English` または `Chinese` フォルダを選び、中の `ZStartup` を ZBrush のインストール先に統合します。手動インストールの場合の配置先：
    ```
    <ZBrush インストール先>\ZStartup\Macros\EyeTrace\EyeTrace.txt
    ```
-3. ZBrush を再起動します。英語版のメニューは **ZPlugin → EyeTrace** です（ZBrush の起動時に自動でコンパイルされるので、ほかの手順は不要です）。
+3. ZBrush を再起動します。日本語版のメニューは **Zプラグイン → 目のトレース**、英語版は **ZPlugin → EyeTrace** です（ZBrush の起動時に自動でコンパイルされるので、ほかの手順は不要です）。
 
 アンインストール：`ZStartup\Macros\EyeTrace` フォルダを削除します。
 
@@ -44,13 +44,13 @@ ZBrush で Photoshop のように「古い下描きを下に敷き、不透明�
 1. **準備**：下描きのあるサブツールを選び、**T** で Edit モードに入ります。
    目と顔がつながっている場合は、先に目以外の範囲をマスクします（プラグインは**マスクされていない**範囲だけを処理します）。独立した目のメッシュならマスク不要です。
 2. **下地色を設定**：上部メニュー **Color** → **R・G・B** をすべて **255**（純白）に。目の下地が肌色なら肌色にします。
-3. **トレース開始**：**ZPlugin → EyeTrace** を開き、「Draft Visibility」は 30 のまま（必要に応じて調整）で **Start Tracing** をクリック。
+3. **トレース開始**：**Zプラグイン → 目のトレース** を開き、「下絵の濃さ」は 30 のまま（必要に応じて調整）で **トレース開始** をクリック（英語版はそれぞれ ZPlugin → EyeTrace / Draft Visibility / Start Tracing）。
    - 確認ダイアログに読み取った下地色が表示されます。**255, 255, 255 であることを確認してから「Continue」**をクリック（0, 0, 0 なら「Cancel」で手順 2 に戻る）。
    - ブラシの Rgb Intensity と「Ink Strength」が違う場合は、「100 にする」か「そのまま」を選ぶダイアログが出ます。
    - 完了すると下描きが薄くなり、ブラシが自動で黒のカラーモードに切り替わります。
-4. **なぞる**：モデルに直接描きます。自由に回転して、どの角度からでも描けます。線は `ETInk` レイヤーに描かれるので、他のレイヤーはクリックしないでください。ブラシがかすれる・描けないときは **Reset Brush** をクリック。
-5. **濃さの調整（任意）**：「Draft Visibility」をドラッグして **Apply Visibility** をクリック。なぞった線は影響を受けないので、描き漏れの確認にも使えます。
-6. **完了**：**Finish Tracing** をクリックすると、下描きが下地色で消され、線だけが残ります。ダイアログで **Delete Backup**（下描きはもう不要）か **Keep Backup**（あとで **Restore Draft** で戻せる）を選びます。
+4. **なぞる**：モデルに直接描きます。自由に回転して、どの角度からでも描けます。線は `ETInk` レイヤーに描かれるので、他のレイヤーはクリックしないでください。ブラシがかすれる・描けないときは **ブラシ初期化** をクリック。
+5. **濃さの調整（任意）**：「下絵の濃さ」をドラッグして **濃さを適用** をクリック。なぞった線は影響を受けないので、描き漏れの確認にも使えます。
+6. **完了**：**トレース完了** をクリックすると、下描きが下地色で消され、線だけが残ります。ダイアログで **バックアップ削除**（下描きはもう不要）か **バックアップを残す**（あとで **下絵を復元** で戻せる）を選びます。
 7. **次に使う前に**：完了後もメインカラーは黒のままなので、手順 2 のとおり下地色を白に戻すのを忘れずに。
 
 ## Rgb Intensity について
@@ -59,7 +59,7 @@ ZBrush で Photoshop のように「古い下描きを下に敷き、不透明�
 - Rgb Intensity が 100 未満だと線がかすれ、下の下描きの色も混ざります。
 - あえて弱い強さでなぞりたい場合は「Keep」を押し、「Ink Strength」スライダーを同じ値にしておけば、以後は聞かれません。
 - Zadd がオンだとモデルの形が変わってしまうので、プラグインは常に自動でオフにします。
-- ブラシがかすれる、色がおかしい、描けないときは **Reset Brush** をクリック。
+- ブラシがかすれる、色がおかしい、描けないときは **ブラシ初期化** をクリック。
 
 ## 注意事項
 
@@ -84,6 +84,7 @@ ZBrush で Photoshop のように「古い下描きを下に敷き、不透明�
 ```
 python build.py                                  # 正式版（中国語 UI）
 python build.py --lang en                        # 英語 UI 版 -> dist/en/EyeTrace.txt、文言は strings_en.py
+python build.py --lang ja                        # 日本語 UI 版 -> dist/ja/EyeTrace.txt、文言は strings_ja.py
 python build.py <ログのパス> <ボタンに割り当てるルーチン>  # デバッグ版：ログを書き、マクロボタンが指定ルーチンを直接呼ぶ
 ```
 
