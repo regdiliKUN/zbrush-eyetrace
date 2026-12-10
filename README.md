@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 # EyeTrace 眼睛描图 — ZBrush 描图层插件
 
 在 ZBrush 里像 Photoshop 那样“把旧草稿垫在下面、降低透明度、在新图层上描”。专为手办眼睛水贴（waterslide decal）绘制设计：
